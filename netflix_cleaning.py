@@ -1,3 +1,4 @@
+
 import pandas as pd
 import numpy as np
 import os
@@ -143,7 +144,6 @@ numeric_columns = df.select_dtypes(
 ).columns
 
 for col in numeric_columns:
-
     Q1 = df[col].quantile(0.25)
     Q3 = df[col].quantile(0.75)
 
@@ -189,24 +189,4 @@ print("\nDuplicate rows:", df.duplicated().sum())
 print("\nFinal data types:")
 print(df.dtypes)
 
-print("\n===== INVESTIGATING DATE CONVERSION =====")
-
-raw_df = pd.read_csv("dataset/netflix_titles.csv")
-
-raw_dates = raw_df["date_added"].astype("string").str.strip()
-
-parsed_dates = pd.to_datetime(
-    raw_dates,
-    format="%B %d, %Y",
-    errors="coerce"
-)
-
-failed_dates = raw_dates[
-    raw_dates.notna() & parsed_dates.isna()
-]
-
-print("Original missing dates:", raw_df["date_added"].isnull().sum())
-print("Dates that failed conversion:", len(failed_dates))
-
-print("\nExamples of dates that failed conversion:")
-print(failed_dates.head(30).to_string(index=False))
+print("\n===== DATA CLEANING COMPLETED SUCCESSFULLY =====")
